@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: Inter, sans-serif;
+  --font-sans: Inter, sans-serif;
+
+  --color-primary: #1f4d39;
+  --color-primary-hover: #2a664d;
+  --color-primary-light: #367d5e;
+  --color-background-light: #f6f8f7;
+  --color-background-dark: #151d1a;
+  --color-surface-dark: #1e2a25;
+  --color-surface-light: #ffffff;
+  --color-border-dark: #2c3e36;
+  --color-risk-high: #EF4444;
+  --color-risk-med: #F59E0B;
+  --color-risk-low: #10B981;
+  --color-accent-moisture: #06b6d4;
+  --color-accent-temp: #f59e0b;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-display);
+    @apply text-gray-800 dark:text-gray-200 bg-background-light dark:bg-background-dark;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    @apply bg-background-light dark:bg-background-dark;
+}
+::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-border-dark rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary dark:bg-primary-hover;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.glass-panel {
+    @apply bg-surface-dark/95 backdrop-blur-md border border-white/5;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(31, 77, 57, 0.1);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(31, 77, 57, 0.3);
+    border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(31, 77, 57, 0.5);
+}
+
+/* Map Grid Overlay */
+.map-grid {
+    background-image:
+        linear-gradient(to right, rgba(31, 77, 57, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 77, 57, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.map-zone {
+    transition: all 0.2s ease;
+}
+.map-zone:hover {
+    opacity: 0.8;
+    stroke: #fff;
+    stroke-width: 2px;
+    filter: drop-shadow(0 0 8px rgba(31, 77, 57, 0.6));
+    z-index: 10;
+}
